@@ -106,6 +106,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "CDFD6A6A94A176F0CF0EB88C"
             BuildableName = "LeliBrambasTV.app"
+            BlueprintName = "LeliBrambasTV"
             ReferencedContainer = "container:LeliBrambasTV.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -139,6 +140,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "CDFD6A6A94A176F0CF0EB88C"
             BuildableName = "LeliBrambasTV.app"
+            BlueprintName = "LeliBrambasTV"
             ReferencedContainer = "container:LeliBrambasTV.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -150,10 +152,19 @@
       buildConfiguration = "Release"
       revealArchiveInOrganizer = "YES">
       <PostActions>
-         <ExecutionAction ActionType="Xcode.IDEStandardExecutionActionsCore.ExecutionActionType.ShellScriptAction">
-            <ActionContent title="Sign local TestFlight archive" scriptText="set -eu&#10;python3 &quot;${SRCROOT}/Scripts/sign-testflight-archive.py&quot;&#10;">
+         <ExecutionAction
+            ActionType = "Xcode.IDEStandardExecutionActionsCore.ExecutionActionType.ShellScriptAction">
+            <ActionContent
+               title = "Sign local TestFlight archive"
+               scriptText = "set -eu&#10;python3 &quot;${SRCROOT}/Scripts/sign-testflight-archive.py&quot;&#10;">
                <EnvironmentBuildable>
-                  <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="CDFD6A6A94A176F0CF0EB88C" BuildableName="LeliBrambasTV.app" BlueprintName="LeliBrambasTV" ReferencedContainer="container:LeliBrambasTV.xcodeproj"/>
+                  <BuildableReference
+                     BuildableIdentifier = "primary"
+                     BlueprintIdentifier = "CDFD6A6A94A176F0CF0EB88C"
+                     BuildableName = "LeliBrambasTV.app"
+                     BlueprintName = "LeliBrambasTV"
+                     ReferencedContainer = "container:LeliBrambasTV.xcodeproj">
+                  </BuildableReference>
                </EnvironmentBuildable>
             </ActionContent>
          </ExecutionAction>
