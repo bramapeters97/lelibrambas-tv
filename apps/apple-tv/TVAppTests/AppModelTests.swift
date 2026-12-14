@@ -1,11 +1,96 @@
 import AVFoundation
 import XCTest
+import UIKit
 import Testing
 @testable import LeliBrambasTV
 import LeliBrambasCore
 
 @MainActor
 final class AppModelTests: XCTestCase {
+    func testBrandAndWelcomeAssetsAreBundledForTV() throws {
+        XCTAssertEqual(CinemaBrand.name, "MyPremierePlus")
+        for key in ["CFBundleDisplayName", "CFBundleName"] {
+            XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey: key) as? String, CinemaBrand.name)
+        }
+        XCTAssertEqual(IntroPresentation.accessibilityLabel, "MyPremierePlus, A private family archive")
+        let emblem = try XCTUnwrap(UIImage(named: "RibbonEmblem"))
+        XCTAssertEqual(emblem.size.width / emblem.size.height, 0.763, accuracy: 0.01)
+        XCTAssertNotNil(UIImage(named: "RibbonLaunch"))
+        XCTAssertNotNil(LBStudioArtwork.scenery)
+        XCTAssertNil(Bundle.main.url(forResource: "lelibrambas-studios", withExtension: "png"))
+    }
+
+    func testExistingLocalTVProgressChoosesOriginalAndSurvivesSaving() throws {
+        let suite = "tv.options." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let history = PlaybackProgressStore(defaults: defaults)
+        history.save(profileID: "test", movieID: 1, seconds: 45, durationSeconds: 100)
+        let previous = TVIntroOptions.load(from: defaults, domain: suite)
+        XCTAssertEqual(previous.score, .original)
+        var draft = previous
+        draft.score = .silent
+        draft.enabled = false
+        XCTAssertEqual(TVIntroOptions.load(from: defaults, domain: suite), previous)
+        draft.save(to: defaults)
+        XCTAssertEqual(TVIntroOptions.load(from: defaults, domain: suite), draft)
+        XCTAssertEqual(history.progress(profileID: "test", movieID: 1)?.seconds, 45)
+        TVIntroOptions().save(to: defaults)
+        XCTAssertEqual(TVIntroOptions.load(from: defaults, domain: suite).score, .goldenHour)
+    }
+
+    func testNewTVKeepsItsFirstSoundtrackWhenHistoryAppears() throws {
+        let suite = "tv.options." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let fresh = TVIntroOptions.load(from: defaults, domain: suite)
+        XCTAssertEqual(fresh.score, .goldenHour)
+        XCTAssertTrue(fresh.enabled)
+        PlaybackProgressStore(defaults: defaults).save(profileID: "test", movieID: 1, seconds: 12, durationSeconds: 60)
+        XCTAssertEqual(TVIntroOptions.load(from: defaults, domain: suite), fresh)
+        XCTAssertNil(try BundledIntroAudioPlayer.makePlayer(for: .silent))
+        XCTAssertNotNil(try BundledIntroAudioPlayer.makePlayer(for: .original))
+    }
+
+    func testSoundtracksDecodeAndFitIntro() throws {
+        XCTAssertEqual(CinemaScore.allCases.count, 12)
+        for score in CinemaScore.allCases where score != .silent {
+            let player = try XCTUnwrap(BundledIntroAudioPlayer.makePlayer(for: score))
+            XCTAssertEqual(player.numberOfChannels, 2)
+            XCTAssertGreaterThan(player.duration, 0)
+            XCTAssertLessThanOrEqual(player.duration, 5.95)
+            XCTAssertEqual(player.duration, score.seconds, accuracy: 0.06, score.id)
+            XCTAssertFalse(score.waveform.isEmpty, score.id)
+            XCTAssertTrue(score.waveform.allSatisfy { (0...1).contains($0) })
+            if score != .original {
+                XCTAssertEqual(player.format.sampleRate, 48_000)
+            }
+        }
+    }
+
+    func testOnlyLatestPreviewPlaysAndStopCancelsPendingSwitch() async throws {
+        let preview = TVScorePreview()
+        defer { preview.stop() }
+        XCTAssertNil(preview.playing)
+        func waitForPlayback(_ expected: CinemaScore) async throws {
+            for _ in 0..<120 {
+                if preview.playing == expected, preview.progress > 0 { return }
+                try await Task.sleep(for: .milliseconds(25))
+            }
+            XCTFail("No active playback for " + expected.title)
+        }
+        preview.toggle(.goldenHour)
+        try await waitForPlayback(.goldenHour)
+        preview.toggle(.original)
+        preview.toggle(.stardust)
+        try await waitForPlayback(.stardust)
+        preview.toggle(.afterglow)
+        preview.stop()
+        try await Task.sleep(for: .milliseconds(160))
+        XCTAssertNil(preview.playing)
+        XCTAssertEqual(preview.progress, 0)
+    }
+
     func testViewerProfilesMatchTheWebViewerExactly() {
         XCTAssertEqual(ViewerProfile.all.map(\.id), ["bart-astrid", "bram-edvin", "eline-luca"])
         XCTAssertEqual(ViewerProfile.all.map(\.name), ["Bart & Astrid", "Bram & Edvin", "Eline & Luca"])
@@ -13,7 +98,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(ViewerProfile.all.map(\.accentHex), ["#70D8FF", "#8275FF", "#E9C778"])
     }
 
-    func testContentSelectionPrefersTheLeliBrambasTrailer() {
+    func testContentSelectionPreservesTheExistingArchiveTrailer() {
         let trailer = MediaItem(
             id: 36,
             title: "Lelibrambas+ Trailer",
@@ -62,8 +147,8 @@ final class AppModelTests: XCTestCase {
         XCTAssertTrue(LBLayout.navigationDividerSafeAreaEdges.contains(.bottom))
     }
 
-    func testIntroPresentationMatchesTheWebIdent() {
-        XCTAssertEqual(IntroPresentation.title, "LELIBRAMBAS+")
+    func testIntroPreservesTimingForTheNewIdentity() {
+        XCTAssertEqual(IntroPresentation.title, "MyPremierePlus")
         XCTAssertEqual(IntroPresentation.subtitle, "A private family archive")
         XCTAssertEqual(IntroPresentation.jingleVolume, 0.68, accuracy: 0.000_001)
         XCTAssertEqual(IntroPresentation.lights.count, 18)

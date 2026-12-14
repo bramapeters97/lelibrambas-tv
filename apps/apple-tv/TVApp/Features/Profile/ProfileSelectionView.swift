@@ -8,26 +8,21 @@ struct ProfileSelectionView: View {
 
     var body: some View {
         ZStack {
-            profileBackground
-            ProfileDotField()
-                .opacity(0.2)
-                .mask(LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom))
-
+            // This scene is family-safe even on a locked or offline TV. Never load a
+            // profile's viewing history or private frames to populate the chooser.
+            TVWelcomeArt()
             VStack(spacing: 0) {
-                LBWordmark(size: 77)
-
-                VStack(spacing: 14) {
-                    Text("WELCOME TO THE FAMILY ARCHIVE")
-                        .font(LBTypography.eyebrow(size: 18))
-                        .tracking(5.4)
-                        .foregroundStyle(LBColor.gold)
-                    Text("Who’s watching?")
-                        .font(LBTypography.display(size: 50, weight: .medium))
-                        .foregroundStyle(LBColor.text)
-                }
-                .padding(.top, 52)
-                .padding(.bottom, 58)
-
+                Spacer()
+                LBWordmark(size: 38)
+                    .shadow(color: .black.opacity(0.52), radius: 16, y: 3)
+                Text("Who’s watching?")
+                    .font(LBTypography.display(size: 74, weight: .bold))
+                    .tracking(-1.6)
+                    .foregroundStyle(LBColor.text)
+                    .shadow(color: .black.opacity(0.52), radius: 18, y: 4)
+                    .padding(.top, 23)
+                    .padding(.bottom, 64)
+                    .accessibilityAddTraits(.isHeader)
                 HStack(alignment: .top, spacing: 48) {
                     ForEach(profiles) { profile in
                         ProfileButton(profile: profile) {
@@ -37,42 +32,88 @@ struct ProfileSelectionView: View {
                     }
                 }
                 .focusSection()
-
-                Text("A PRIVATE LELIBRAMBAS+ LOCAL MEDIA LIBRARY")
-                    .font(LBTypography.caption(size: 15, weight: .medium))
-                    .tracking(2.5)
-                    .foregroundStyle(LBColor.textMuted)
-                    .padding(.top, 52)
             }
             .padding(.horizontal, LBSpacing.safeHorizontal)
-            .padding(.vertical, 46)
+            .padding(.bottom, 88)
         }
         .onAppear { focusedProfileID = profiles.first?.id }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("profile-selector")
     }
+}
 
-    private var profileBackground: some View {
-        ZStack {
-            LinearGradient(
-                colors: [Color(red: 8 / 255, green: 16 / 255, blue: 32 / 255), LBColor.canvas, Color(red: 7 / 255, green: 9 / 255, blue: 22 / 255)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            RadialGradient(
-                colors: [LBColor.cyan.opacity(0.09), .clear],
-                center: UnitPoint(x: 0.14, y: 0.1),
-                startRadius: 8,
-                endRadius: 560
-            )
-            RadialGradient(
-                colors: [LBColor.indigo.opacity(0.1), .clear],
-                center: UnitPoint(x: 0.86, y: 0.8),
-                startRadius: 8,
-                endRadius: 620
-            )
+/// A sharp central band falls away into an enlarged soft copy of the exact
+/// same scene. All tonal and blur transitions are below the focusable content.
+struct TVWelcomeArt: View {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    var image = LBStudioArtwork.scenery
+
+    var body: some View {
+        GeometryReader { proxy in
+            let size = proxy.size
+            let ink = Color(red: 0.008, green: 0.021, blue: 0.047)
+            ZStack {
+                ink
+                layer(size: size, zoom: 1.16)
+                    .blur(radius: 64)
+                    .saturation(1.2)
+                layer(size: size, zoom: 1.055)
+                    .blur(radius: 15)
+                    .mask(falloff(from: 0.40, to: 0.82))
+                layer(size: size, zoom: 1.012)
+                    .mask(falloff(from: 0.29, to: 0.63))
+                    .mask {
+                        EllipticalGradient(
+                            stops: [
+                                .init(color: .black, location: 0),
+                                .init(color: .black, location: 0.59),
+                                .init(color: .black.opacity(0.66), location: 0.82),
+                                .init(color: .clear, location: 1),
+                            ],
+                            center: UnitPoint(x: 0.5, y: 0.27),
+                            endRadiusFraction: 0.60
+                        )
+                    }
+                LinearGradient(
+                    stops: [
+                        .init(color: ink.opacity(0.11), location: 0),
+                        .init(color: ink.opacity(0.07), location: 0.2),
+                        .init(color: ink.opacity(0.22), location: 0.34),
+                        .init(color: ink.opacity(0.69), location: 0.5),
+                        .init(color: ink.opacity(0.88), location: 0.69),
+                        .init(color: ink.opacity(reduceTransparency ? 1 : 0.93), location: 1),
+                    ],
+                    startPoint: .top, endPoint: .bottom
+                )
+            }
+            .frame(width: size.width, height: size.height)
+            .clipped()
         }
         .ignoresSafeArea()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    private func layer(size: CGSize, zoom: CGFloat) -> some View {
+        Group {
+            if let image {
+                Image(uiImage: image).resizable().interpolation(.high).scaledToFill()
+            }
+        }
+        .frame(width: size.width, height: size.height, alignment: .center)
+        .scaleEffect(zoom)
+    }
+
+    private func falloff(from: CGFloat, to: CGFloat) -> LinearGradient {
+        LinearGradient(
+            stops: [
+                .init(color: .black, location: from),
+                .init(color: .black.opacity(0.84), location: from + (to - from) * 0.28),
+                .init(color: .black.opacity(0.21), location: from + (to - from) * 0.7),
+                .init(color: .clear, location: to),
+            ],
+            startPoint: .top, endPoint: .bottom
+        )
     }
 }
 
@@ -104,14 +145,9 @@ private struct ProfileButtonLabel: View {
         VStack(spacing: 0) {
             ProfileAvatar(profile: profile, focused: isFocused)
             Text(profile.name)
-                .font(LBTypography.title(size: 27, weight: .semibold))
+                .font(LBTypography.title(size: 30, weight: .semibold))
                 .foregroundStyle(LBColor.text)
                 .padding(.top, 24)
-            Text("Ready to watch")
-                .font(LBTypography.caption(size: 16, weight: .regular))
-                .tracking(1)
-                .foregroundStyle(LBColor.textMuted)
-                .padding(.top, 7)
         }
         .frame(width: 270)
         .scaleEffect(isFocused ? 1.04 : 1)
@@ -141,13 +177,8 @@ private struct ProfileAvatar: View {
                 .frame(width: 174, height: 174)
                 .overlay(Circle().stroke(Color.white.opacity(0.05), lineWidth: 28))
             Text(profile.initials)
-                .font(LBTypography.display(size: 66, weight: .bold))
+                .font(LBTypography.display(size: 74, weight: .semibold))
                 .foregroundStyle(Color.white)
-            Circle()
-                .fill(profile.accent)
-                .frame(width: 12, height: 12)
-                .shadow(color: profile.accent.opacity(0.7), radius: 12)
-                .offset(x: 82, y: 82)
         }
         .frame(width: 220, height: 220)
         .clipShape(RoundedRectangle(cornerRadius: 62, style: .continuous))
@@ -164,20 +195,5 @@ private struct ProfileAvatar: View {
                 )
         }
         .shadow(color: focused ? profile.accent.opacity(0.25) : .black.opacity(0.34), radius: focused ? 30 : 24, y: 18)
-    }
-}
-
-private struct ProfileDotField: View {
-    var body: some View {
-        Canvas { context, size in
-            for x in stride(from: CGFloat(18), through: size.width, by: 42) {
-                for y in stride(from: CGFloat(18), through: size.height, by: 42) {
-                    let dot = Path(ellipseIn: CGRect(x: x, y: y, width: 1.4, height: 1.4))
-                    context.fill(dot, with: .color(.white.opacity(0.23)))
-                }
-            }
-        }
-        .ignoresSafeArea()
-        .accessibilityHidden(true)
     }
 }

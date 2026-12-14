@@ -105,7 +105,7 @@ private struct MobileHero: View {
 
     private var copy: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("LELIBRAMBAS+").font(.caption.weight(.bold)).tracking(2).foregroundStyle(LBColor.gold)
+            MobileWordmark(compact: true)
             Text(item.title).font(variant == .compact ? .title2.bold() : .largeTitle.bold())
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)

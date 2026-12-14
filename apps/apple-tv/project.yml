@@ -43,13 +43,13 @@ targets:
       - path: TVApp/App
       - path: TVApp/DesignSystem
       - path: TVApp/Features
-      - path: TVApp/Assets.xcassets
+      - path: TVApp/Base.lproj/Assets.xcassets
         buildPhase: resources
       - path: TVApp/Resources
         excludes:
           - Info.plist
         buildPhase: resources
-      - path: ../../lelibrambas-studios.png
+      - path: Premiere/Config/Assets.xcassets/StockLake.imageset/lake.jpg
         buildPhase: resources
     dependencies:
       - package: LeliBrambasCore

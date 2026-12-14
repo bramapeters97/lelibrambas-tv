@@ -168,7 +168,7 @@ struct LBCollectionCard: View {
 
     private var ellipseWidth: CGFloat { style == .compact ? 245 : 330 }
     private var ellipseHeight: CGFloat { style == .compact ? 215 : 360 }
-    private var kicker: String { style == .compact ? "LELIBRAMBAS+" : collectionKind.uppercased() }
+    private var kicker: String { style == .compact ? CinemaBrand.name : collectionKind.uppercased() }
     private var summary: String { style == .compact ? "\(section.items.count) films" : collectionDescription }
 
     private var collectionKind: String {

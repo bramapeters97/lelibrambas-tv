@@ -22,7 +22,7 @@ final class AppModel: ObservableObject {
 
     static func bootstrap() -> AppModel {
 #if DEBUG
-        if DebugLaunchOptions.fixtureMode {
+        if DebugLaunchOptions.fixtureMode || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {
             return AppModel(catalogLoader: FixtureCatalogLoader())
         }
 #endif
@@ -166,6 +166,12 @@ final class PlaybackProgressStore: ObservableObject {
     @Published private(set) var revision = 0
 
     private static let keyPrefix = "lelibrambas-plus:playback-progress"
+
+    // Older releases stored playback progress but no explicit install marker.
+    // Inspect only the app's key names. No profile contents are needed here.
+    static func hasProgress(in defaults: UserDefaults, domain: String) -> Bool {
+        defaults.persistentDomain(forName: domain)?.keys.contains { $0.hasPrefix(keyPrefix + ":") } == true
+    }
     private let defaults: UserDefaults
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()

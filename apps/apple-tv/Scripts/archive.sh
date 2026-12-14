@@ -40,7 +40,7 @@ archive_path="$ARCHIVES_PATH/LeliBrambasTV-${version}-${build_number}.xcarchive"
 assert_path_within_artifacts "$archive_path"
 [[ ! -e "$archive_path" ]] || fail "Archive already exists: $archive_path. Increment the build number or move the prior archive."
 
-log "Archiving LeliBrambas+ $version ($build_number) with automatic signing"
+log "Archiving MyPremierePlus $version ($build_number) with automatic signing"
 xcodebuild_args=(
   -project "$PROJECT_PATH"
   -scheme "$SCHEME_NAME"

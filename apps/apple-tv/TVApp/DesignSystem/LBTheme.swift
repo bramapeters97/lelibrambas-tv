@@ -1,3 +1,4 @@
+import LeliBrambasCore
 import SwiftUI
 
 enum LBColor {
@@ -118,27 +119,19 @@ struct LBBackground: View {
 }
 
 struct LBWordmark: View {
-    var compact = false
-    var size: CGFloat?
-
-    init(compact: Bool = false, size: CGFloat? = nil) {
-        self.compact = compact
-        self.size = size
-    }
+    var size: CGFloat = 58
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: compact ? 2 : 5) {
-            Text("LELIBRAMBAS")
-                .font(LBTypography.display(size: size ?? (compact ? 24 : 58), weight: .heavy))
-            Text("+")
-                .font(LBTypography.display(size: size ?? (compact ? 26 : 62), weight: .black))
-                .foregroundStyle(LBColor.cyan)
-                .shadow(color: LBColor.cyan.opacity(0.7), radius: compact ? 5 : 14)
+        HStack(spacing: size * 0.35) {
+            LBLogo(size: size * 1.24)
+            Text(verbatim: CinemaBrand.name)
+                .font(LBTypography.display(size: size, weight: .semibold))
+                .tracking(size * 0.012)
         }
         .foregroundStyle(LBColor.text)
         .lineLimit(1)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("LeliBrambas plus")
+        .accessibilityLabel(CinemaBrand.name)
     }
 }
 
@@ -146,19 +139,13 @@ struct LBLogo: View {
     var size: CGFloat = 58
 
     var body: some View {
-        Image("WebNavigationMark")
+        Image("RibbonEmblem")
             .resizable()
-            .renderingMode(.template)
+            .renderingMode(.original)
+            .interpolation(.high)
             .scaledToFit()
-            .foregroundStyle(LBColor.navigationGold)
-            .padding(size * 0.205)
-        .frame(width: size, height: size)
-      .background(
-        LBColor.surfaceRaised.opacity(0.001),
-        in: RoundedRectangle(cornerRadius: size * 0.25, style: .continuous)
-      )
-        .shadow(color: LBColor.gold.opacity(0.38), radius: size * 0.2)
-        .accessibilityHidden(true)
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
     }
 }
 

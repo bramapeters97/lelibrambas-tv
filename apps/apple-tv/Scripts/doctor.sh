@@ -38,7 +38,7 @@ notice() {
   warnings=$((warnings + 1))
 }
 
-printf 'LeliBrambas+ Apple TV doctor\n'
+printf 'MyPremierePlus Apple TV doctor\n'
 printf 'macOS: %s\n' "$(sw_vers -productVersion)"
 printf 'Developer directory: %s\n' "$(xcode-select -p)"
 xcodebuild -version

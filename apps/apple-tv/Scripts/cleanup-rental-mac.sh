@@ -23,7 +23,7 @@ done
 
 require_macos
 
-printf 'This removes only LeliBrambas+ Apple TV local build/configuration data.\n'
+printf 'This removes only MyPremierePlus Apple TV local build/configuration data.\n'
 printf 'Repository: %s\n' "$REPOSITORY_ROOT"
 printf 'Type CLEAN LELIBRAMBAS to continue: '
 IFS= read -r confirmation

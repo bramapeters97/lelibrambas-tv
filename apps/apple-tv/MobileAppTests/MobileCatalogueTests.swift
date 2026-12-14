@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import XCTest
 import LeliBrambasCore
 #if LB_CINEMA
@@ -11,6 +12,17 @@ import LeliBrambasCore
 
 @MainActor
 final class MobileCatalogueTests: XCTestCase {
+    func testEveryVariantPresentsTheOfficialBrandAndLaunchEmblem() {
+        XCTAssertEqual(CinemaBrand.name, "MyPremierePlus")
+        for key in ["CFBundleName", "CFBundleDisplayName"] {
+            XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey: key) as? String, CinemaBrand.name)
+        }
+        let launch = Bundle.main.object(forInfoDictionaryKey: "UILaunchScreen") as? [String: Any]
+        XCTAssertEqual(launch?["UIImageName"] as? String, "RibbonLaunch")
+        XCTAssertNotNil(UIImage(named: "RibbonLaunch"))
+        XCTAssertNotNil(UIImage(named: "RibbonEmblem"))
+    }
+
     func testPriorityOrderingIsStableAndDoesNotSortEqualPriorityByID() {
         let items = [movie(9, priority: 0), movie(4, priority: 2),
                      movie(2, priority: 0), movie(7, priority: -1)]

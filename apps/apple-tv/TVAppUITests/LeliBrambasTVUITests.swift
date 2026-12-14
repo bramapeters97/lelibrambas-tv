@@ -14,6 +14,7 @@ final class LeliBrambasTVUITests: XCTestCase {
         XCTAssertTrue(app.buttons["nav-settings"].exists)
         XCTAssertTrue(app.staticTexts["The Lantern Archive"].waitForExistence(timeout: 5))
         XCTAssertTrue(waitForFocus(on: app.buttons["hero-play"]))
+        attachScreenshot(named: "tv-catalogue")
     }
 
     func testHomeFocusMovesFromHeroThroughConsecutiveShelves() throws {
@@ -100,17 +101,18 @@ final class LeliBrambasTVUITests: XCTestCase {
         XCTAssertTrue(waitForFocus(on: app.buttons["details-play"]))
     }
 
-    func testProductionLaunchRunsTheWebIdentThenShowsTheLocalProfileSelector() throws {
-        let app = productionApplication()
+    func testLaunchRevealsTheRibbonThenShowsTheLocalProfileSelector() throws {
+        let app = introApplication()
         app.launch()
 
         let intro = identified("intro-screen", in: app)
         XCTAssertTrue(intro.waitForExistence(timeout: 3))
-        XCTAssertTrue(app.staticTexts["LELIBRAMBAS+"].waitForExistence(timeout: 4))
+        XCTAssertTrue(app.staticTexts["MyPremierePlus"].waitForExistence(timeout: 4))
         XCTAssertTrue(app.staticTexts["A private family archive"].exists)
         XCTAssertFalse(identified("profile-selector", in: app).exists)
         XCTAssertFalse(identified("activation-screen", in: app).exists)
-        attachScreenshot(named: "production-intro-ident")
+        Thread.sleep(forTimeInterval: 0.9)
+        attachScreenshot(named: "ribbon-intro")
 
         XCTAssertTrue(identified("profile-selector", in: app).waitForExistence(timeout: 15))
         XCTAssertFalse(intro.exists)
@@ -119,6 +121,9 @@ final class LeliBrambasTVUITests: XCTestCase {
         XCTAssertTrue(firstProfile.waitForExistence(timeout: 5))
         XCTAssertTrue(secondProfile.exists)
         XCTAssertTrue(app.buttons["profile-eline-luca"].exists)
+        XCTAssertEqual(firstProfile.label, "Alex & Sky")
+        XCTAssertEqual(secondProfile.label, "Jo & Rowan")
+        XCTAssertEqual(app.buttons["profile-eline-luca"].label, "Sam & Jules")
         XCTAssertTrue(waitForFocus(on: firstProfile))
         attachScreenshot(named: "profile-focus-first")
         XCUIRemote.shared.press(.right)
@@ -133,8 +138,8 @@ final class LeliBrambasTVUITests: XCTestCase {
         XCTAssertFalse(app.buttons["Activate Apple TV"].exists)
     }
 
-    func testProductionProfileSelectionOpensBundledHome() throws {
-        let app = productionApplication()
+    func testProfileSelectionOpensFixtureHome() throws {
+        let app = introApplication()
         app.launch()
 
         let profile = app.buttons["profile-bart-astrid"]
@@ -145,12 +150,13 @@ final class LeliBrambasTVUITests: XCTestCase {
         XCTAssertTrue(identified("home-screen", in: app).waitForExistence(timeout: 15))
         XCTAssertTrue(identified("browse-root", in: app).exists)
         XCTAssertTrue(app.buttons["switch-profile"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["switch-profile"].label.contains("Alex & Sky"))
         XCTAssertTrue(waitForFocus(on: app.buttons["hero-play"]))
         XCTAssertFalse(identified("activation-screen", in: app).exists)
     }
 
-    func testProductionBackgroundReturnReplaysIntroAndRequiresProfileAgain() throws {
-        let app = productionApplication()
+    func testBackgroundReturnReplaysIntroAndRequiresProfileAgain() throws {
+        let app = introApplication()
         app.launch()
 
         let profile = app.buttons["profile-bart-astrid"]
@@ -161,11 +167,16 @@ final class LeliBrambasTVUITests: XCTestCase {
 
         XCUIRemote.shared.press(.menu)
         XCTAssertTrue(waitForBackground(on: app))
+        Thread.sleep(forTimeInterval: 0.65)
+        attachScreenshot(named: "tv-home-icon")
+        XCUIRemote.shared.press(.right)
+        Thread.sleep(forTimeInterval: 1.1)
+        attachScreenshot(named: "tv-top-shelf")
         app.activate()
 
         let intro = identified("intro-screen", in: app)
         XCTAssertTrue(intro.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["LELIBRAMBAS+"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["MyPremierePlus"].waitForExistence(timeout: 5))
         XCTAssertFalse(identified("home-screen", in: app).exists)
         XCTAssertFalse(identified("profile-selector", in: app).exists)
 
@@ -174,6 +185,77 @@ final class LeliBrambasTVUITests: XCTestCase {
         XCTAssertTrue(app.buttons["profile-bart-astrid"].exists)
         XCTAssertFalse(identified("home-screen", in: app).exists)
         XCTAssertFalse(identified("activation-screen", in: app).exists)
+    }
+
+    func testIntroSoundtrackSelectionCanBeCancelledAndSavedAcrossLaunch() throws {
+        let app = fixtureApplication(screen: "settings")
+        let remote = XCUIRemote.shared
+        app.launch()
+        XCTAssertTrue(waitForFocus(on: app.buttons["nav-settings"], timeout: 12))
+        remote.press(.right)
+        let collapsed = app.buttons["settings-score"]
+        XCTAssertTrue(waitForFocus(on: collapsed))
+        let original = collapsed.label
+        remote.press(.select)
+        let first = app.buttons["score-select-golden-hour"]
+        let next = app.buttons["score-select-grand-premiere"]
+        let startingAtFirst = original.contains("Golden Hour")
+        XCTAssertTrue(waitForFocus(on: startingAtFirst ? first : next))
+        attachScreenshot(named: "intro-soundtracks")
+        remote.press(.right)
+        let sample = app.buttons[startingAtFirst ? "score-preview-golden-hour" : "score-preview-grand-premiere"]
+        XCTAssertTrue(waitForFocus(on: sample))
+        XCTAssertTrue(sample.label.hasPrefix("Play "))
+        remote.press(.select)
+        let playing = NSPredicate(format: "label BEGINSWITH 'Stop '")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: playing, object: sample)], timeout: 3), .completed)
+        attachScreenshot(named: "intro-audition")
+        remote.press(.select)
+        remote.press(.left)
+        XCTAssertTrue(waitForFocus(on: startingAtFirst ? first : next))
+        remote.press(startingAtFirst ? .down : .up)
+        XCTAssertTrue(waitForFocus(on: startingAtFirst ? next : first))
+        remote.press(.select)
+        XCTAssertTrue(waitForFocus(on: collapsed))
+        XCTAssertNotEqual(collapsed.label, original)
+        let unsaved = collapsed.label
+        remote.press(.down)
+        XCTAssertTrue(waitForFocus(on: app.buttons["settings-intro"]))
+        remote.press(.down)
+        XCTAssertTrue(waitForFocus(on: app.buttons["settings-reset"]))
+        remote.press(.left)
+        XCTAssertTrue(waitForFocus(on: app.buttons["settings-preview"]))
+        remote.press(.select)
+        XCTAssertTrue(identified("intro-screen", in: app).waitForExistence(timeout: 4))
+        remote.press(.playPause)
+        XCTAssertTrue(waitForFocus(on: app.buttons["settings-preview"]))
+        remote.press(.right)
+        XCTAssertTrue(waitForFocus(on: app.buttons["settings-reset"]))
+        remote.press(.right)
+        XCTAssertTrue(waitForFocus(on: app.buttons["settings-cancel"]))
+        remote.press(.select)
+        XCTAssertEqual(collapsed.label, original)
+        remote.press(.up)
+        remote.press(.up)
+        XCTAssertTrue(waitForFocus(on: collapsed))
+        remote.press(.select)
+        XCTAssertTrue(waitForFocus(on: startingAtFirst ? first : next))
+        remote.press(startingAtFirst ? .down : .up)
+        XCTAssertTrue(waitForFocus(on: startingAtFirst ? next : first))
+        remote.press(.select)
+        XCTAssertTrue(waitForFocus(on: collapsed))
+        remote.press(.down)
+        remote.press(.down)
+        XCTAssertTrue(waitForFocus(on: app.buttons["settings-reset"]))
+        remote.press(.right)
+        remote.press(.right)
+        XCTAssertTrue(waitForFocus(on: app.buttons["settings-save"]))
+        remote.press(.select)
+        XCTAssertFalse(identified("settings-dirty", in: app).exists)
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(collapsed.waitForExistence(timeout: 12))
+        XCTAssertEqual(collapsed.label, unsaved)
     }
 
     func testSettingsDescribeLiveContentWithoutLoginControls() throws {
@@ -304,10 +386,8 @@ final class LeliBrambasTVUITests: XCTestCase {
         return app
     }
 
-    private func productionApplication() -> XCUIApplication {
-        let app = XCUIApplication()
-        app.launchArguments = ["-ApplePersistenceIgnoreState", "YES"]
-        return app
+    private func introApplication() -> XCUIApplication {
+        fixtureApplication(screen: "intro")
     }
 
     private func identified(_ identifier: String, in app: XCUIApplication) -> XCUIElement {

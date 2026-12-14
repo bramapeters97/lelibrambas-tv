@@ -5,7 +5,7 @@ Create this record manually; no repository script creates or mutates App Store C
 | Field                             | Prepared value                                                                     |
 | --------------------------------- | ---------------------------------------------------------------------------------- |
 | Platforms                         | tvOS                                                                               |
-| Name                              | LeliBrambas+                                                                       |
+| Name                              | MyPremierePlus                                                                       |
 | Primary language                  | Dutch (Netherlands) if the owner approves the Dutch copy; otherwise English (U.S.) |
 | Bundle ID                         | Explicit App ID `com.lelibrambas.plus`                                             |
 | SKU                               | Suggested: `LELIBRAMBAS-PLUS-TVOS-001` (internal, immutable after creation)        |

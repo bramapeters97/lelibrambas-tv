@@ -2,17 +2,9 @@
 
 ## Production branding source
 
-The tvOS asset catalog is structurally complete and uses the official repository-root
-`lelibrambas-studios.png` image as its visual source:
+The tvOS catalogue uses the supplied Gold Ribbon P Plus Cinema Icon master for MyPremierePlus. The ribbon and plus occupy separate transparent planes over an opaque background. The in-app emblem is transparent and preserves the original highlights. See [the preparation script and master checksum](../AssetSources/README.md) and [platform sizes](../TVApp/ASSET-NOTES.md).
 
-- layered small app icon at 400 x 240 and 800 x 480;
-- layered App Store icon at 1280 x 768;
-- Top Shelf artwork at 1920 x 720 and 3840 x 1440;
-- wide Top Shelf artwork at 2320 x 720 and 4640 x 1440;
-- launch and accent colors;
-- the exact web navigation cinema mark as a template vector.
-
-Each image-stack layer has its own `Content.imageset`, and the referenced raster dimensions match the tvOS asset-catalog roles. Background and Top Shelf PNGs are opaque; foreground and middle icon layers retain transparency so the required layered structure remains valid. The background layer carries the official flattened artwork; the transparent upper layers intentionally provide minimal parallax. `AssetSources/README.md` records provenance without duplicating or altering the root source.
+The new iOS target selects RibbonIcon for iPhone and iPad and uses RibbonLaunch on a dark launch background. Standard, dark and tinted icons are separate renditions. The previous staged icon is retained as source, with the new catalogue selected in both target configurations.
 
 ## Release gate
 

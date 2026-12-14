@@ -256,7 +256,6 @@ struct LaunchView: View {
         ZStack {
             LBBackground()
             VStack(spacing: LBSpacing.large) {
-                LBLogo(size: 86)
                 LBWordmark()
                 ProgressView()
                     .tint(LBColor.cyan)

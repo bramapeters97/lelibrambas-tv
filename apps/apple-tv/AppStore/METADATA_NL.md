@@ -2,7 +2,7 @@
 
 Elke regel vereist goedkeuring door de eigenaar in App Store Connect.
 
-**Naam (maximaal 30 tekens):** LeliBrambas+
+**Naam (maximaal 30 tekens):** MyPremierePlus
 
 **Subtitel (maximaal 30 tekens):** Privé familiecinema
 
@@ -10,11 +10,11 @@ Elke regel vereist goedkeuring door de eigenaar in App Store Connect.
 
 **Beschrijving:**
 
-LeliBrambas+ brengt het privéfilmarchief van een uitgenodigde familie naar Apple TV.
+MyPremierePlus brengt het privéfilmarchief van een uitgenodigde familie naar Apple TV.
 
 Blader door samengestelde collecties en herkenbare filmrijen, doorzoek de beschikbare catalogus, bekijk filmdetails en speel video af met de ingebouwde Apple TV-bediening. De toegang is beperkt: activeer de Apple TV via een afzonderlijke goedgekeurde browser. Een geldige sessie wordt daarna veilig op het apparaat bewaard.
 
-LeliBrambas+ bevat geen aankopen, abonnementen, advertenties, openbare uploads of sociale functies. De catalogus en afspeelmogelijkheden zijn afhankelijk van autorisatie en de beschikbaarheid van de privéarchiefdienst.
+MyPremierePlus bevat geen aankopen, abonnementen, advertenties, openbare uploads of sociale functies. De catalogus en afspeelmogelijkheden zijn afhankelijk van autorisatie en de beschikbaarheid van de privéarchiefdienst.
 
 **Trefwoorden (controleer de lengte in App Store Connect):** familie,archief,films,herinneringen,privé,bioscoop,video,collecties
 

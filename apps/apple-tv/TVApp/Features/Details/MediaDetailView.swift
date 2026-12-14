@@ -74,10 +74,7 @@ struct MediaDetailView: View {
             VStack(alignment: .leading, spacing: 0) {
                 Spacer()
 
-                Text("LELIBRAMBAS+ CATALOGUE")
-                    .font(LBTypography.eyebrow(size: 16))
-                    .tracking(4.2)
-                    .foregroundStyle(LBColor.gold)
+                LBWordmark(size: 27)
                     .padding(.bottom, 15)
 
                 Text(item.title)

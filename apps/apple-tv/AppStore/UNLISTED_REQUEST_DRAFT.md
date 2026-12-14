@@ -2,7 +2,7 @@
 
 Paste only after the app is submitted to App Review or approved and every placeholder is replaced.
 
-**App name:** LeliBrambas+
+**App name:** MyPremierePlus
 
 **Bundle ID:** com.lelibrambas.plus
 
@@ -14,7 +14,7 @@ Paste only after the app is submitted to App Review or approved and every placeh
 
 **Why unlisted distribution is appropriate**
 
-LeliBrambas+ is a native Apple TV viewer for a small, predefined family audience with access to a private film archive. It is not intended for discovery or use by the general public, has no public registration, and provides no marketplace, purchases, advertising, or social/user-upload functionality. The invited audience uses personal unmanaged Apple TV devices, so organization-managed custom-app distribution is not an appropriate fit.
+MyPremierePlus is a native Apple TV viewer for a small, predefined family audience with access to a private film archive. It is not intended for discovery or use by the general public, has no public registration, and provides no marketplace, purchases, advertising, or social/user-upload functionality. The invited audience uses personal unmanaged Apple TV devices, so organization-managed custom-app distribution is not an appropriate fit.
 
 **How users obtain and use the app**
 

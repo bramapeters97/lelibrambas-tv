@@ -1,3 +1,4 @@
+import LeliBrambasCore
 import SwiftUI
 
 @main
@@ -20,7 +21,7 @@ struct LeliBrambasMobileApp: App {
     @MainActor
     private static func makeModel() -> AppModel {
 #if DEBUG
-        if DebugLaunchOptions.fixtureMode {
+        if MobileVariant.usingFixtures {
             return AppModel(catalogLoader: FixtureCatalogLoader())
         }
 #endif
@@ -54,7 +55,7 @@ struct MobileRootView: View {
         TabView(selection: $selectedTab) {
             NavigationStack(path: $homePath) {
                 MobileHomeView(profile: profile, isActive: selectedTab == .home && homePath.isEmpty)
-                    .navigationTitle("LELIBRAMBAS+")
+                    .navigationTitle(CinemaBrand.name)
                     .navigationBarTitleDisplayMode(.inline)
                     .navigationDestination(for: MobileRoute.self) { destination($0, profile: profile, tab: .home) }
             }

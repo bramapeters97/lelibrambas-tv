@@ -2,7 +2,7 @@
 
 Every line requires owner review in App Store Connect.
 
-**Name (30 characters maximum):** LeliBrambas+
+**Name (30 characters maximum):** MyPremierePlus
 
 **Subtitle (30 characters maximum):** Private family cinema
 
@@ -10,11 +10,11 @@ Every line requires owner review in App Store Connect.
 
 **Description:**
 
-LeliBrambas+ brings an invited family’s private film archive to Apple TV.
+MyPremierePlus brings an invited family’s private film archive to Apple TV.
 
 Browse curated collections and familiar shelves, search the current catalogue, open a film’s details, and watch through native Apple TV playback controls. The app opens directly to Home without an account or activation step.
 
-LeliBrambas+ contains no purchases, subscriptions, advertising, public uploads, or social features. Catalog and playback availability depend on authorization and the private archive service.
+MyPremierePlus contains no purchases, subscriptions, advertising, public uploads, or social features. Catalog and playback availability depend on authorization and the private archive service.
 
 **Keywords (review length in App Store Connect):** family,archive,films,memories,private,cinema,video,collections
 

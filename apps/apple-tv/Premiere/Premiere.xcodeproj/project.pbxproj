@@ -1,0 +1,585 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		07437C365FD3F8F0675E65AD /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 6D123AE8AB04EEE632CC6C18 /* PrivacyInfo.xcprivacy */; };
+		261214A11D00000000000002 /* Scores in Resources */ = {isa = PBXBuildFile; fileRef = 261214A11D00000000000001 /* Scores */; };
+		78AF5E2570DB7AC0A60F72C3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 795A02A63DC9C1E86758E98F /* Assets.xcassets */; };
+		B89F9D4CABC08C2F7057BAF2 /* libLeliBrambasCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = EF037E803C9E286044274A64 /* libLeliBrambasCore.a */; };
+		C7FBDC76670D4C6021FF7988 /* ViewerProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A5C7A27A5CC7BC23E1BAB27 /* ViewerProfile.swift */; };
+		CE686AADD3E494CD5EF648A8 /* lelibrambas-plus-magical-app-launch-universal-192k.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = F33E2626BD9B01DFDAB722DA /* lelibrambas-plus-magical-app-launch-universal-192k.mp3 */; };
+		CFB24349C234E957ED39E633 /* DebugFixtureServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5860AB6C8B99A9F0F3A6A9DC /* DebugFixtureServices.swift */; };
+		EE6B05B0D218C14B225549C6 /* archive-16x9.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = EDEF5878D97819F85434A21F /* archive-16x9.mp4 */; };
+		FB1B11C1B53B4EC89B5BD2DE /* MoviesAPICatalogLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 601F08C6A21C77254E071C28 /* MoviesAPICatalogLoader.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		43F60AA109D7D44D4775347F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B8D2338B916FD855775F09A2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 95BA1DAE98BDB1189758F36C;
+			remoteInfo = Premiere;
+		};
+		4981BC0C2AD1BFB675851354 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B8D2338B916FD855775F09A2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 95BA1DAE98BDB1189758F36C;
+			remoteInfo = Premiere;
+		};
+		FF4C56882C2CD1DE97C6470D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B8D2338B916FD855775F09A2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0024E9E05D4293053CFC6BDE;
+			remoteInfo = LeliBrambasCore;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		261214A11D00000000000001 /* Scores */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Scores; path = ../Packages/LeliBrambasCore/Sources/LeliBrambasCore/Scores; sourceTree = "<group>"; };
+		2A5C7A27A5CC7BC23E1BAB27 /* ViewerProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ViewerProfile.swift; path = ../TVApp/App/ViewerProfile.swift; sourceTree = "<group>"; };
+		5860AB6C8B99A9F0F3A6A9DC /* DebugFixtureServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DebugFixtureServices.swift; path = ../TVApp/App/DebugFixtureServices.swift; sourceTree = "<group>"; };
+		601F08C6A21C77254E071C28 /* MoviesAPICatalogLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MoviesAPICatalogLoader.swift; path = ../TVApp/App/MoviesAPICatalogLoader.swift; sourceTree = "<group>"; };
+		6D123AE8AB04EEE632CC6C18 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = Config/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		795A02A63DC9C1E86758E98F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = Config/Assets.xcassets; sourceTree = "<group>"; };
+		8D9245204AD91C0834281E33 /* PremiereTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PremiereTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		987F451A2D0445B77698A6B3 /* PremiereUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PremiereUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9AC3B5AD93CBC0305C62F78F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = Config/Info.plist; sourceTree = "<group>"; };
+		EDEF5878D97819F85434A21F /* archive-16x9.mp4 */ = {isa = PBXFileReference; lastKnownFileType = video.mp4; name = "archive-16x9.mp4"; path = "../../tv/public/media/archive-16x9.mp4"; sourceTree = "<group>"; };
+		EF037E803C9E286044274A64 /* libLeliBrambasCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLeliBrambasCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		F33E2626BD9B01DFDAB722DA /* lelibrambas-plus-magical-app-launch-universal-192k.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = "lelibrambas-plus-magical-app-launch-universal-192k.mp3"; path = "../TVApp/Base.lproj/Assets.xcassets/LaunchJingle.dataset/lelibrambas-plus-magical-app-launch-universal-192k.mp3"; sourceTree = "<group>"; };
+		FB1BD01A7CAD5A798087F117 /* Premiere.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Premiere.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		05402A1534452B28778A9571 /* Tests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		5607E089819B4EB0E8185B32 /* UITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		5E7A23CCB61CBF29E2EE1798 /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		9EE9D967AEDEC9955470CB8C /* ../Packages/LeliBrambasCore/Sources/LeliBrambasCore */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ../Packages/LeliBrambasCore/Sources/LeliBrambasCore;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		097B138DB43262987D76618C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		737CD5D590127F396E6131DC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BBF8324B921452ED4292156A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B89F9D4CABC08C2F7057BAF2 /* libLeliBrambasCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE408D439AA1B5928F30C280 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		40330AC15B9B4360CF36A5DF = {
+			isa = PBXGroup;
+			children = (
+				5E7A23CCB61CBF29E2EE1798 /* App */,
+				87E89ABB4C1C551FE08D355D /* Config */,
+				E3C4B39D6D5013477C98CD58 /* Shared */,
+				05402A1534452B28778A9571 /* Tests */,
+				5607E089819B4EB0E8185B32 /* UITests */,
+				4EDC8BFAFC6BD936B849F38C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4EDC8BFAFC6BD936B849F38C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FB1BD01A7CAD5A798087F117 /* Premiere.app */,
+				EF037E803C9E286044274A64 /* libLeliBrambasCore.a */,
+				8D9245204AD91C0834281E33 /* PremiereTests.xctest */,
+				987F451A2D0445B77698A6B3 /* PremiereUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		87E89ABB4C1C551FE08D355D /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				9AC3B5AD93CBC0305C62F78F /* Info.plist */,
+				6D123AE8AB04EEE632CC6C18 /* PrivacyInfo.xcprivacy */,
+			);
+			name = Config;
+			sourceTree = "<group>";
+		};
+		E3C4B39D6D5013477C98CD58 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				9EE9D967AEDEC9955470CB8C /* ../Packages/LeliBrambasCore/Sources/LeliBrambasCore */,
+				601F08C6A21C77254E071C28 /* MoviesAPICatalogLoader.swift */,
+				2A5C7A27A5CC7BC23E1BAB27 /* ViewerProfile.swift */,
+				5860AB6C8B99A9F0F3A6A9DC /* DebugFixtureServices.swift */,
+				795A02A63DC9C1E86758E98F /* Assets.xcassets */,
+				261214A11D00000000000001 /* Scores */,
+				F33E2626BD9B01DFDAB722DA /* lelibrambas-plus-magical-app-launch-universal-192k.mp3 */,
+				EDEF5878D97819F85434A21F /* archive-16x9.mp4 */,
+			);
+			name = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0024E9E05D4293053CFC6BDE /* LeliBrambasCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0CE4773E25688798E2D77C16 /* Build configuration list for PBXNativeTarget "LeliBrambasCore" */;
+			buildPhases = (
+				D9A8FCFE6BA99CB9673E9530 /* Sources */,
+				097B138DB43262987D76618C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				9EE9D967AEDEC9955470CB8C /* ../Packages/LeliBrambasCore/Sources/LeliBrambasCore */,
+			);
+			name = LeliBrambasCore;
+			productName = LeliBrambasCore;
+			productReference = EF037E803C9E286044274A64 /* libLeliBrambasCore.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+		2D72DD55C2EA297EFE562058 /* PremiereTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9793111471CD77AF629FD0F6 /* Build configuration list for PBXNativeTarget "PremiereTests" */;
+			buildPhases = (
+				39EF251332B9247B6045A5B2 /* Sources */,
+				737CD5D590127F396E6131DC /* Frameworks */,
+				1E4C858D4D24641370D31CCC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3DF37E29D40E74A6FC13B34D /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				05402A1534452B28778A9571 /* Tests */,
+			);
+			name = PremiereTests;
+			productName = PremiereTests;
+			productReference = 8D9245204AD91C0834281E33 /* PremiereTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		57B34D5173823D272AB21EE6 /* PremiereUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C28E650AFE13AB2B347A587C /* Build configuration list for PBXNativeTarget "PremiereUITests" */;
+			buildPhases = (
+				4EE43A4D917F97DECBBC3FB2 /* Sources */,
+				DE408D439AA1B5928F30C280 /* Frameworks */,
+				D13ADCA215F164628A21E938 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9303D80DC68291F4E79D18D6 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5607E089819B4EB0E8185B32 /* UITests */,
+			);
+			name = PremiereUITests;
+			productName = PremiereUITests;
+			productReference = 987F451A2D0445B77698A6B3 /* PremiereUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		95BA1DAE98BDB1189758F36C /* Premiere */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8E51166C66DD7185499F9D45 /* Build configuration list for PBXNativeTarget "Premiere" */;
+			buildPhases = (
+				2705A8879BED8317918C1046 /* Sources */,
+				BBF8324B921452ED4292156A /* Frameworks */,
+				F731710D164F396C7647522A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AF7150441500E174206DE760 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5E7A23CCB61CBF29E2EE1798 /* App */,
+			);
+			name = Premiere;
+			productName = Premiere;
+			productReference = FB1BD01A7CAD5A798087F117 /* Premiere.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B8D2338B916FD855775F09A2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					2D72DD55C2EA297EFE562058 = {
+						TestTargetID = 95BA1DAE98BDB1189758F36C;
+					};
+					57B34D5173823D272AB21EE6 = {
+						TestTargetID = 95BA1DAE98BDB1189758F36C;
+					};
+				};
+			};
+			buildConfigurationList = 044B272A82DFF7A6F61B99A4 /* Build configuration list for PBXProject "Premiere" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 40330AC15B9B4360CF36A5DF;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 4EDC8BFAFC6BD936B849F38C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				95BA1DAE98BDB1189758F36C /* Premiere */,
+				0024E9E05D4293053CFC6BDE /* LeliBrambasCore */,
+				2D72DD55C2EA297EFE562058 /* PremiereTests */,
+				57B34D5173823D272AB21EE6 /* PremiereUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1E4C858D4D24641370D31CCC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D13ADCA215F164628A21E938 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F731710D164F396C7647522A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				261214A11D00000000000002 /* Scores in Resources */,
+				78AF5E2570DB7AC0A60F72C3 /* Assets.xcassets in Resources */,
+				CE686AADD3E494CD5EF648A8 /* lelibrambas-plus-magical-app-launch-universal-192k.mp3 in Resources */,
+				07437C365FD3F8F0675E65AD /* PrivacyInfo.xcprivacy in Resources */,
+				EE6B05B0D218C14B225549C6 /* archive-16x9.mp4 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2705A8879BED8317918C1046 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FB1B11C1B53B4EC89B5BD2DE /* MoviesAPICatalogLoader.swift in Sources */,
+				C7FBDC76670D4C6021FF7988 /* ViewerProfile.swift in Sources */,
+				CFB24349C234E957ED39E633 /* DebugFixtureServices.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		39EF251332B9247B6045A5B2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4EE43A4D917F97DECBBC3FB2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9A8FCFE6BA99CB9673E9530 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3DF37E29D40E74A6FC13B34D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 95BA1DAE98BDB1189758F36C /* Premiere */;
+			targetProxy = 43F60AA109D7D44D4775347F /* PBXContainerItemProxy */;
+		};
+		9303D80DC68291F4E79D18D6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 95BA1DAE98BDB1189758F36C /* Premiere */;
+			targetProxy = 4981BC0C2AD1BFB675851354 /* PBXContainerItemProxy */;
+		};
+		AF7150441500E174206DE760 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0024E9E05D4293053CFC6BDE /* LeliBrambasCore */;
+			targetProxy = FF4C56882C2CD1DE97C6470D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1D41B83451DC336F60BCDA9B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEFINES_MODULE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		2A5DA1211DBB329B02BFDA33 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = RibbonIcon;
+				CURRENT_PROJECT_VERSION = 3;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.lelibrambas.plus.premiere;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		31D934096F03ED8D8BCC1ED9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lelibrambas.plus.premiere.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Premiere.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Premiere";
+			};
+			name = Debug;
+		};
+		99DDEC76A457DCAE7E098E4B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		9E38A1DB91A54DC93EBA0685 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lelibrambas.plus.premiere.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TEST_TARGET_NAME = Premiere;
+			};
+			name = Release;
+		};
+		A61B3151F1BBAD1B3D11C022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lelibrambas.plus.premiere.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Premiere.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Premiere";
+			};
+			name = Release;
+		};
+		B3BFA3D569A89322C5AD81AC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEFINES_MODULE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		ECDCBAD5869BE4CB65993D01 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = RibbonIcon;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 3;
+				EXCLUDED_SOURCE_FILE_NAMES = (
+					"$(inherited)",
+					"archive-16x9.mp4",
+					DebugFixtureServices.swift,
+					"*.jpg",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.lelibrambas.plus.premiere;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "MyPremierePlus iOS App Store";
+			};
+			name = Release;
+		};
+		F99D112454394378C02CA958 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lelibrambas.plus.premiere.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TEST_TARGET_NAME = Premiere;
+			};
+			name = Debug;
+		};
+		FDF90A0F776A8993F0284838 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		044B272A82DFF7A6F61B99A4 /* Build configuration list for PBXProject "Premiere" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FDF90A0F776A8993F0284838 /* Debug */,
+				99DDEC76A457DCAE7E098E4B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0CE4773E25688798E2D77C16 /* Build configuration list for PBXNativeTarget "LeliBrambasCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1D41B83451DC336F60BCDA9B /* Debug */,
+				B3BFA3D569A89322C5AD81AC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8E51166C66DD7185499F9D45 /* Build configuration list for PBXNativeTarget "Premiere" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2A5DA1211DBB329B02BFDA33 /* Debug */,
+				ECDCBAD5869BE4CB65993D01 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9793111471CD77AF629FD0F6 /* Build configuration list for PBXNativeTarget "PremiereTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				31D934096F03ED8D8BCC1ED9 /* Debug */,
+				A61B3151F1BBAD1B3D11C022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C28E650AFE13AB2B347A587C /* Build configuration list for PBXNativeTarget "PremiereUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F99D112454394378C02CA958 /* Debug */,
+				9E38A1DB91A54DC93EBA0685 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B8D2338B916FD855775F09A2 /* Project object */;
+}

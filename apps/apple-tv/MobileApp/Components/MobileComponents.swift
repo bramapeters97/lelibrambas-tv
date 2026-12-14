@@ -1,6 +1,28 @@
 import SwiftUI
 import LeliBrambasCore
 
+struct MobileWordmark: View {
+    var compact = false
+
+    var body: some View {
+        HStack(spacing: compact ? 6 : 12) {
+            Image("RibbonEmblem")
+                .resizable().scaledToFit()
+                .frame(height: compact ? 20 : 48)
+                .accessibilityHidden(true)
+            Text(verbatim: CinemaBrand.name)
+                .font(compact ? .caption.bold() : .title.bold())
+                .foregroundStyle(LBColor.gold)
+                .lineLimit(1)
+                .minimumScaleFactor(0.55)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(CinemaBrand.name)
+        .accessibilityIdentifier("mobile-wordmark")
+    }
+}
+
 struct MobileArtwork: View {
     let item: MediaItem
     var backdrop = false

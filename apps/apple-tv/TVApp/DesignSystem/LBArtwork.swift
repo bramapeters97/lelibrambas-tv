@@ -179,30 +179,34 @@ struct LBRemoteArtwork<Fallback: View>: View {
 }
 
 struct LBStudioArtwork: View {
-    private static let artworkURL = URL(
-        string: "https://assets.lelibrambas.com/lelibrambas_studios.png"
-    )!
+    let item: MediaItem
 
     var body: some View {
-        GeometryReader { geometry in
-            AsyncImage(url: Self.artworkURL) { phase in
-                if let image = phase.image {
-                    image
-                        .resizable()
-                        .scaledToFill()
-                        .frame(
-                            width: geometry.size.width,
-                            height: geometry.size.height,
-                            alignment: .center
-                        )
-                } else {
-                    LBBackground()
-                }
+        Group {
+            if let url = RemoteArtworkResolver.remoteURL(for: item.backdropURL ?? item.posterURL) {
+                LBRemoteArtwork(url: url, maximumPixelSize: 2560) { welcome }
+            } else {
+                welcome
             }
-            .frame(width: geometry.size.width, height: geometry.size.height)
-            .clipped()
         }
         .accessibilityHidden(true)
+    }
+
+    static let scenery: UIImage? = {
+        guard let url = Bundle.main.url(forResource: "lake", withExtension: "jpg") else { return nil }
+        return UIImage(contentsOfFile: url.path)
+    }()
+
+    private var welcome: some View {
+        GeometryReader { proxy in
+            if let scene = Self.scenery {
+                Image(uiImage: scene)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: proxy.size.width, height: proxy.size.height)
+                    .clipped()
+            }
+        }
     }
 }
 
@@ -240,9 +244,9 @@ struct LBMutedPreview: UIViewRepresentable {
             hasPrepared = false
             hasReportedPlayback = false
             isActive = true
-            itemStatusObservation = item.observe(\.status, options: [.initial, .new]) { [weak self] item, _ in
-                DispatchQueue.main.async {
-                    guard let self, self.isCurrent(player: player, item: item) else { return }
+            itemStatusObservation = item.observe(\.status, options: [.initial, .new]) { [weak self, weak player] item, _ in
+                DispatchQueue.main.async { [weak player, weak item] in
+                    guard let self, let player, let item, self.isCurrent(player: player, item: item) else { return }
                     if item.status == .failed {
                         self.isActive = false
                         onStopped?()

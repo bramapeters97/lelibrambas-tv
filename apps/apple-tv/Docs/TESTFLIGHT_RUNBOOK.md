@@ -9,7 +9,7 @@ TestFlight is the beta and physical-device validation route, not the intended pe
 3. Run `./Scripts/upload-testflight.sh <archive-path>`.
 4. In Xcode Organizer choose **Distribute App > App Store Connect > Upload**.
 5. Review signing, symbols, bundle ID `com.lelibrambas.plus`, version, and build number, then explicitly confirm Upload.
-6. In App Store Connect open **My Apps > LeliBrambas+ > TestFlight** and wait for processing. Resolve every compliance or processing question; do not guess at encryption answers.
+6. In App Store Connect open **My Apps > MyPremierePlus > TestFlight** and wait for processing. Resolve every compliance or processing question; do not guess at encryption answers.
 
 ### Mac without a registered Apple TV
 
@@ -36,7 +36,7 @@ These paths do not require the rented Mac to share the Apple TV’s network.
 2. Open the email invitation on a phone, tablet, or computer and choose **View in TestFlight**.
 3. Copy the redemption code shown on the resulting page.
 4. On Apple TV open TestFlight, choose **Redeem**, and enter that code.
-5. Select LeliBrambas+ and install.
+5. Select MyPremierePlus and install.
 
 ### Public-link invitation
 

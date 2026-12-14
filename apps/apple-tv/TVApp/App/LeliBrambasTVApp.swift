@@ -1,4 +1,5 @@
 import AVFoundation
+import LeliBrambasCore
 import SwiftUI
 import UIKit
 
@@ -22,18 +23,19 @@ private struct RootView: View {
     @State private var selectedProfile: ViewerProfile?
     @State private var hasCompletedIntro = false
     @State private var introLifecycle = IntroLifecycleState()
+    @State private var options = TVIntroOptions.load()
 
     var body: some View {
         ZStack {
             LBBackground()
             if shouldPresentIntro {
-                IntroSplashView(playsAudio: shouldPlayIntroAudio) {
+                IntroSplashView(playsAudio: shouldPlayIntroAudio, score: options.score) {
                     hasCompletedIntro = true
                 }
                 .id(introLifecycle.cycleID)
                 .transition(.opacity)
             } else if activeProfile == nil {
-                ProfileSelectionView(profiles: ViewerProfile.all) { profile in
+                ProfileSelectionView(profiles: profiles) { profile in
                     selectedProfile = profile
                 }
                 .transition(
@@ -70,15 +72,28 @@ private struct RootView: View {
         .onChange(of: scenePhase) { _, newPhase in
             guard introLifecycle.handle(newPhase) else { return }
             selectedProfile = nil
+            options = TVIntroOptions.load()
             hasCompletedIntro = false
         }
+    }
+
+    private var profiles: [ViewerProfile] {
+#if DEBUG
+        if DebugLaunchOptions.fixtureMode {
+            let aliases = [("Alex & Sky", "AS"), ("Jo & Rowan", "JR"), ("Sam & Jules", "SJ")]
+            return zip(ViewerProfile.all, aliases).map { profile, label in
+                ViewerProfile(id: profile.id, name: label.0, initials: label.1, accentHex: profile.accentHex)
+            }
+        }
+#endif
+        return ViewerProfile.all
     }
 
     private var activeProfile: ViewerProfile? {
         if let selectedProfile { return selectedProfile }
 #if DEBUG
-        if DebugLaunchOptions.fixtureMode, DebugLaunchOptions.screenshotScreen != "profiles" {
-            return ViewerProfile.all.first
+        if DebugLaunchOptions.fixtureMode, !["profiles", "intro"].contains(DebugLaunchOptions.screenshotScreen ?? "") {
+            return profiles.first
         }
 #endif
         return nil
@@ -90,7 +105,7 @@ private struct RootView: View {
             return DebugLaunchOptions.screenshotScreen == "intro" && !hasCompletedIntro
         }
 #endif
-        return !hasCompletedIntro
+        return options.enabled && !hasCompletedIntro
     }
 
     private var shouldPlayIntroAudio: Bool {
@@ -126,9 +141,9 @@ struct IntroLifecycleState {
 }
 
 enum IntroPresentation {
-    static let title = "LELIBRAMBAS+"
+    static let title = CinemaBrand.name
     static let subtitle = "A private family archive"
-    static let accessibilityLabel = "LELIBRAMBAS+ private archive ident"
+    static let accessibilityLabel = "\(title), \(subtitle)"
     static let jingleAssetName = "LaunchJingle"
     static let jingleVolume: Float = 0.68
 
@@ -211,10 +226,12 @@ final class BundledIntroAudioPlayer: IntroAudioPlaying, @unchecked Sendable {
     private let audioQueue = DispatchQueue(label: "com.lelibrambas.intro-audio")
     private let bundle: Bundle
     private let audioSession: AVAudioSession
+    private let score: CinemaScore
     private var player: AVAudioPlayer?
     private var sessionIsActive = false
 
-    init(bundle: Bundle = .main, audioSession: AVAudioSession = .sharedInstance()) {
+    init(bundle: Bundle = .main, audioSession: AVAudioSession = .sharedInstance(), score: CinemaScore = .original) {
+        self.score = score
         self.bundle = bundle
         self.audioSession = audioSession
     }
@@ -225,42 +242,76 @@ final class BundledIntroAudioPlayer: IntroAudioPlaying, @unchecked Sendable {
 
     @discardableResult
     func play(volume: Float) async -> Bool {
+        await play(score: score, volume: volume) != nil
+    }
+
+    func play(score: CinemaScore, volume: Float) async -> TimeInterval? {
         await withCheckedContinuation { continuation in
             audioQueue.async {
-                continuation.resume(returning: self.playOnAudioQueue(volume: volume))
+                continuation.resume(returning: self.playOnAudioQueue(score: score, volume: volume))
             }
         }
     }
 
-    private func playOnAudioQueue(volume: Float) -> Bool {
+    private func playOnAudioQueue(score: CinemaScore, volume: Float) -> TimeInterval? {
         stopOnAudioQueue()
-        guard let resourceData = Self.resourceData(in: bundle) else { return false }
-
         do {
+            guard let nextPlayer = try Self.makePlayer(for: score, bundle: bundle),
+                  nextPlayer.duration.isFinite, nextPlayer.duration > 0 else { return nil }
             try audioSession.setCategory(.ambient, mode: .default, options: [.mixWithOthers])
             try audioSession.setActive(true)
             sessionIsActive = true
-
-            let nextPlayer = try AVAudioPlayer(data: resourceData, fileTypeHint: AVFileType.mp3.rawValue)
             nextPlayer.volume = volume
             nextPlayer.numberOfLoops = 0
             nextPlayer.currentTime = 0
-            nextPlayer.prepareToPlay()
             player = nextPlayer
-
-            guard nextPlayer.play() else {
+            guard nextPlayer.prepareToPlay(), nextPlayer.play() else {
                 stopOnAudioQueue()
-                return false
+                return nil
             }
-            return true
+            return nextPlayer.duration
         } catch {
             stopOnAudioQueue()
-            return false
+            return nil
+        }
+    }
+
+    static func makePlayer(for score: CinemaScore, bundle: Bundle = .main) throws -> AVAudioPlayer? {
+        switch score {
+        case .silent:
+            return nil
+        case .original:
+            guard let data = resourceData(in: bundle) else { return nil }
+            return try AVAudioPlayer(data: data, fileTypeHint: AVFileType.mp3.rawValue)
+        default:
+            guard let url = score.url else { return nil }
+            return try AVAudioPlayer(contentsOf: url)
         }
     }
 
     func stop() {
-        audioQueue.async { self.stopOnAudioQueue() }
+        fadeOut {}
+    }
+
+    func stopBeforeSwitching() async {
+        await withCheckedContinuation { continuation in
+            fadeOut { continuation.resume() }
+        }
+    }
+
+    private func fadeOut(then completion: @escaping @Sendable () -> Void) {
+        audioQueue.async {
+            guard let ending = self.player, ending.isPlaying else {
+                self.stopOnAudioQueue()
+                completion()
+                return
+            }
+            ending.setVolume(0, fadeDuration: 0.075)
+            self.audioQueue.asyncAfter(deadline: .now() + 0.09) {
+                if self.player === ending { self.stopOnAudioQueue() }
+                completion()
+            }
+        }
     }
 
     private func stopOnAudioQueue() {
@@ -372,13 +423,14 @@ final class IntroSequenceModel: ObservableObject {
 struct IntroSplashView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
-    @StateObject private var sequence = IntroSequenceModel()
+    @StateObject private var sequence: IntroSequenceModel
 
     let playsAudio: Bool
     let onComplete: () -> Void
 
-    init(playsAudio: Bool = true, onComplete: @escaping () -> Void) {
-        self.playsAudio = playsAudio
+    init(playsAudio: Bool = true, score: CinemaScore = .original, onComplete: @escaping () -> Void) {
+        _sequence = StateObject(wrappedValue: IntroSequenceModel(audioPlayer: BundledIntroAudioPlayer(score: score)))
+        self.playsAudio = playsAudio && score != .silent
         self.onComplete = onComplete
     }
 
@@ -392,13 +444,14 @@ struct IntroSplashView: View {
                     reduceMotion: reduceMotion
                 )
                 .frame(width: 420, height: 320)
+                .opacity(copyIsVisible ? 0 : 1)
+                .animation(.easeOut(duration: reduceMotion ? 0.18 : 0.55), value: copyIsVisible)
                 .position(x: proxy.size.width / 2, y: proxy.size.height / 2 - 50)
 
-                IntroCinemaMark()
-                    .frame(width: 176, height: 176)
-                    .shadow(color: LBColor.gold.opacity(0.22), radius: 30)
+                LBLogo(size: 188)
+                    .shadow(color: LBColor.gold.opacity(0.11), radius: 26)
                     .opacity(markIsVisible ? 1 : 0)
-                    .scaleEffect(markIsVisible ? 1 : 0.92)
+                    .scaleEffect(reduceMotion || markIsVisible ? 1 : 0.94)
                     .animation(markAnimation, value: markIsVisible)
                     .position(x: proxy.size.width / 2, y: proxy.size.height / 2 - 48)
                     .accessibilityHidden(true)
@@ -406,8 +459,8 @@ struct IntroSplashView: View {
 
                 VStack(spacing: 12) {
                     Text(IntroPresentation.title)
-                        .font(LBTypography.display(size: 48, weight: .medium))
-                        .tracking(5.76)
+                        .font(LBTypography.display(size: 54, weight: .semibold))
+                        .tracking(0.8)
                         .foregroundStyle(LBColor.text)
                         .accessibilityIdentifier("intro-title")
                     Text(IntroPresentation.subtitle.uppercased())
@@ -419,27 +472,40 @@ struct IntroSplashView: View {
                 }
                 .multilineTextAlignment(.center)
                 .opacity(copyIsVisible ? 1 : 0)
-                .offset(y: copyIsVisible ? 0 : 12)
+                .offset(y: reduceMotion || copyIsVisible ? 0 : 12)
                 .animation(copyAnimation, value: copyIsVisible)
-                .position(x: proxy.size.width / 2, y: proxy.size.height / 2 + 150)
+                .position(x: proxy.size.width / 2, y: proxy.size.height / 2 + 128)
 
-                if sequence.phase == .hold {
-                    ProgressView()
-                        .progressViewStyle(.circular)
-                        .tint(LBColor.gold)
-                        .scaleEffect(1.2)
-                        .position(x: proxy.size.width / 2, y: proxy.size.height / 2 + 236)
-                        .transition(.opacity)
-                        .accessibilityLabel("Loading")
-                        .accessibilityIdentifier("intro-loader")
-                }
             }
             .frame(width: proxy.size.width, height: proxy.size.height)
         }
         .ignoresSafeArea()
+        .overlay(alignment: .bottomTrailing) {
+            Button(action: skip) {
+                Label("Skip intro", systemImage: "forward.end.fill")
+                    .font(LBTypography.body(size: 21, weight: .medium))
+                    .foregroundStyle(LBColor.textSecondary)
+                    .padding(.horizontal, 22)
+                    .padding(.vertical, 13)
+                    .background(LBColor.surface.opacity(0.7), in: Capsule())
+                    .overlay { Capsule().stroke(.white.opacity(0.32), lineWidth: 1) }
+            }
+            .buttonStyle(LBPlainButtonStyle())
+            .focusEffectDisabled()
+            .onPlayPauseCommand(perform: skip)
+            .onExitCommand(perform: skip)
+            .accessibilityIdentifier("intro-skip")
+        }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(IntroPresentation.accessibilityLabel)
         .accessibilityIdentifier("intro-screen")
+        .accessibilityAction(named: "Skip intro") { skip() }
+        .onDisappear { sequence.cancel() }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { event in
+            if (event.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt) == AVAudioSession.InterruptionType.began.rawValue {
+                sequence.silenceAudio()
+            }
+        }
         .task(id: scenePhase == .background) {
             guard scenePhase != .background else { return }
             await sequence.run(
@@ -460,6 +526,11 @@ struct IntroSplashView: View {
                 sequence.silenceAudio()
             }
         }
+    }
+
+    private func skip() {
+        sequence.cancel()
+        onComplete()
     }
 
     private var markIsVisible: Bool {
@@ -522,9 +593,9 @@ private struct IntroLightField: View {
                     .fill(LBColor.gold)
                     .frame(width: 5, height: 5)
                     .shadow(color: LBColor.gold.opacity(0.58), radius: 16)
-                    .opacity(visible ? 0.82 : 0)
-                    .scaleEffect(visible ? 1 : 0.1)
-                    .offset(x: visible ? 0 : -90, y: visible ? 0 : 50)
+                    .opacity(visible ? 0.40 : 0)
+                    .scaleEffect(reduceMotion || visible ? 1 : 0.1)
+                    .offset(x: reduceMotion || visible ? 0 : -90, y: reduceMotion || visible ? 0 : 50)
                     .position(x: light.x * 420, y: light.y * 320)
                     .animation(lightAnimation(delay: light.delay), value: visible)
             }
@@ -537,78 +608,5 @@ private struct IntroLightField: View {
             return .easeOut(duration: 0.18)
         }
         return .timingCurve(0.25, 0.1, 0.25, 1, duration: 2.2).delay(delay)
-    }
-}
-
-private struct IntroCinemaMark: View {
-    var body: some View {
-        Canvas { context, size in
-            let scale = min(size.width, size.height) / 24
-            let transform = CGAffineTransform(scaleX: scale, y: scale)
-            let strokeStyle = StrokeStyle(
-                lineWidth: 1.3 * scale,
-                lineCap: .round,
-                lineJoin: .round
-            )
-
-            context.stroke(
-                bodyPath.applying(transform),
-                with: .color(LBColor.gold.opacity(0.9)),
-                style: strokeStyle
-            )
-            context.stroke(
-                clapperPath.applying(transform),
-                with: .color(LBColor.gold.opacity(0.9)),
-                style: strokeStyle
-            )
-            context.stroke(
-                playPath.applying(transform),
-                with: .color(LBColor.gold.opacity(0.9)),
-                style: strokeStyle
-            )
-        }
-        .accessibilityHidden(true)
-    }
-
-    private var bodyPath: Path {
-        var path = Path()
-        path.move(to: CGPoint(x: 4, y: 8.5))
-        path.addLine(to: CGPoint(x: 20, y: 8.5))
-        path.addLine(to: CGPoint(x: 20, y: 18.3))
-        path.addCurve(
-            to: CGPoint(x: 18.2, y: 20),
-            control1: CGPoint(x: 20, y: 19.3),
-            control2: CGPoint(x: 19.2, y: 20)
-        )
-        path.addLine(to: CGPoint(x: 5.8, y: 20))
-        path.addCurve(
-            to: CGPoint(x: 4, y: 18.3),
-            control1: CGPoint(x: 4.8, y: 20),
-            control2: CGPoint(x: 4, y: 19.3)
-        )
-        path.closeSubpath()
-        return path
-    }
-
-    private var clapperPath: Path {
-        var path = Path()
-        path.move(to: CGPoint(x: 4.7, y: 8.5))
-        path.addLine(to: CGPoint(x: 6.7, y: 4))
-        path.addLine(to: CGPoint(x: 19.8, y: 4))
-        path.addLine(to: CGPoint(x: 18, y: 8.5))
-        path.move(to: CGPoint(x: 9.4, y: 4))
-        path.addLine(to: CGPoint(x: 7.4, y: 8.5))
-        path.move(to: CGPoint(x: 14.8, y: 4))
-        path.addLine(to: CGPoint(x: 12.8, y: 8.5))
-        return path
-    }
-
-    private var playPath: Path {
-        var path = Path()
-        path.move(to: CGPoint(x: 10.2, y: 12))
-        path.addLine(to: CGPoint(x: 14.9, y: 14.5))
-        path.addLine(to: CGPoint(x: 10.2, y: 17))
-        path.closeSubpath()
-        return path
     }
 }

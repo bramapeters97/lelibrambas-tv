@@ -4,7 +4,7 @@ Replace all angle-bracket placeholders before enabling testers.
 
 **Beta app description**
 
-Native Apple TV client for the LeliBrambas+ film archive. This beta validates live-catalogue browsing, search, details, public poster artwork, retry/error states, and native video playback.
+Native Apple TV client for the MyPremierePlus film archive. This beta validates live-catalogue browsing, search, details, public poster artwork, retry/error states, and native video playback.
 
 **Feedback email**
 

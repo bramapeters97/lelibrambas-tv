@@ -7,16 +7,27 @@ struct MobileProfileView: View {
     let selected: ViewerProfile?
     let onSelect: (ViewerProfile) -> Void
 
+    private var profiles: [ViewerProfile] {
+#if DEBUG
+        if MobileVariant.usingFixtures {
+            let names = [("Alex & Sky", "AS"), ("Jo & Rowan", "JR"), ("Sam & Jules", "SJ")]
+            return zip(ViewerProfile.all, names).map { profile, label in
+                ViewerProfile(id: profile.id, name: label.0, initials: label.1, accentHex: profile.accentHex)
+            }
+        }
+#endif
+        return ViewerProfile.all
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                Text("LELIBRAMBAS+").font(.title.bold()).foregroundStyle(LBColor.gold)
-                    .accessibilityLabel("LeliBrambas plus")
+                MobileWordmark()
                 Text(selected == nil ? "Who’s watching?" : "Switch profile")
                     .font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 280 : 140),
                                             spacing: 20)], spacing: 24) {
-                    ForEach(ViewerProfile.all) { profile in
+                    ForEach(profiles) { profile in
                         Button { onSelect(profile) } label: {
                             VStack(spacing: 12) {
                                 Text(profile.initials).font(.largeTitle.bold())

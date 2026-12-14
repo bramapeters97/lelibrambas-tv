@@ -1,6 +1,6 @@
 # Support page draft
 
-## Start using LeliBrambas+
+## Start using MyPremierePlus
 
 Open the app and wait for Home. No login, account, PIN, QR code, gateway, or activation is required.
 

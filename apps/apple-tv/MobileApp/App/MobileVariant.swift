@@ -4,6 +4,13 @@ import LeliBrambasCore
 enum MobileVariant: String, CaseIterable {
     case classic, cinema, compact
 
+#if DEBUG
+    // Both UI fixtures and hosted unit tests must avoid the live archive.
+    static var usingFixtures: Bool {
+        DebugLaunchOptions.fixtureMode || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+    }
+#endif
+
     static var current: MobileVariant {
         let value = Bundle.main.object(forInfoDictionaryKey: "LBMobileVariant") as? String
         return MobileVariant(rawValue: value ?? "") ?? .classic

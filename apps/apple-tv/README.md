@@ -1,4 +1,4 @@
-# LeliBrambas+ for Apple TV
+# MyPremierePlus for Apple TV
 
 This directory contains the isolated, native SwiftUI/AVKit tvOS application. It does not wrap the website and neither the web viewer nor the Windows Electron app depends on it. The deterministic Xcode project is generated from `project.yml` with the verified XcodeGen 2.46.0 release.
 

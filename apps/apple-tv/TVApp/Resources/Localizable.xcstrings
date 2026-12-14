@@ -1,9 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    " Trailer" : {
-
-    },
     "%@ catalogue records" : {
 
     },
@@ -14,9 +11,6 @@
 
     },
     "%@ titles" : {
-
-    },
-    "+" : {
 
     },
     "10 seconds back" : {
@@ -69,9 +63,6 @@
           }
         }
       }
-    },
-    "A PRIVATE LELIBRAMBAS+ LOCAL MEDIA LIBRARY" : {
-
     },
     "Back" : {
       "extractionState" : "stale",
@@ -218,12 +209,6 @@
       }
     },
     "Full Library" : {
-
-    },
-    "LELIBRAMBAS" : {
-
-    },
-    "LELIBRAMBAS+ CATALOGUE" : {
 
     },
     "Library" : {
@@ -406,9 +391,6 @@
     "Private directory overview" : {
 
     },
-    "Ready to watch" : {
-
-    },
     "Resume at %@" : {
 
     },
@@ -585,9 +567,6 @@
           }
         }
       }
-    },
-    "WELCOME TO THE FAMILY ARCHIVE" : {
-
     },
     "Which folder should we open?" : {
 

@@ -6,12 +6,18 @@ final class MobileFlowTests: XCTestCase {
     @MainActor
     func testNavigationSearchProfilesAndTabState() {
         let app = launch()
+        let brand = app.descendants(matching: .any)["mobile-wordmark"].firstMatch
+        XCTAssertEqual(brand.label, "MyPremierePlus")
+        attach(app, name: "Profile-chooser")
         app.buttons["profile-bart-astrid"].tap()
         XCTAssertTrue(app.staticTexts["The Lantern Archive"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.navigationBars["MyPremierePlus"].exists)
         attach(app, name: "Home")
 
         app.tabBars.buttons["Search"].tap()
         let search = app.searchFields.firstMatch
+        // The system can initially collapse the search drawer under the title.
+        if !search.exists { app.swipeDown() }
         XCTAssertTrue(search.waitForExistence(timeout: 5))
         search.tap()
         search.typeText("North Sea")
@@ -31,7 +37,12 @@ final class MobileFlowTests: XCTestCase {
         XCTAssertTrue(search.waitForExistence(timeout: 5))
         XCTAssertEqual(search.value as? String, "North Sea")
 
-        app.tabBars.buttons["Profile"].tap()
+        // Dismiss the active system search presentation before changing tabs.
+        let close = app.buttons["Close"].firstMatch
+        if close.exists && close.isHittable { close.tap() }
+        let profile = app.tabBars.buttons["Profile"]
+        XCTAssertTrue(profile.wait(for: \.isHittable, toEqual: true, timeout: 5))
+        profile.tap()
         app.buttons["profile-bram-edvin"].tap()
         XCTAssertTrue(app.tabBars.buttons["Home"].isSelected)
         app.tabBars.buttons["Search"].tap()

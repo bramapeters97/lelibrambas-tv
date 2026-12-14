@@ -3,7 +3,9 @@ import SwiftUI
 
 enum LBContentSelection {
     static func hero(in items: [MediaItem]) -> MediaItem? {
-        items.first { $0.title.caseInsensitiveCompare("Lelibrambas+ Trailer") == .orderedSame }
+        // Preserve the family's existing trailer and media identifiers across the rebrand.
+        items.first { $0.title.caseInsensitiveCompare("\(CinemaBrand.name) Trailer") == .orderedSame }
+            ?? items.first { $0.title.caseInsensitiveCompare("Lelibrambas+ Trailer") == .orderedSame }
             ?? items.first(where: \.featured)
             ?? items.first
     }
@@ -218,13 +220,11 @@ struct LBHero: View {
 
     private var heroCopy: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(item.category.uppercased())
-                .font(LBTypography.eyebrow(size: 17))
-                .tracking(4.4)
-                .foregroundStyle(LBColor.gold)
-                .padding(.bottom, 18)
-
-            heroTitle
+            LBWordmark(size: 33)
+                .padding(.bottom, 14)
+            Text(item.title)
+                .font(LBTypography.display(size: 82, weight: .heavy))
+                .foregroundStyle(LBColor.text)
                 .lineLimit(1)
                 .minimumScaleFactor(0.78)
                 .frame(maxWidth: 930, alignment: .leading)
@@ -251,7 +251,7 @@ struct LBHero: View {
     private var heroActions: some View {
         HStack(spacing: 18) {
             LBPrimaryButton(action: onPlay) {
-                Text("Play Trailer")
+                Text("Play")
             }
             .focused($focusedAction, equals: .play)
             .prefersDefaultFocus(prefersInitialFocus, in: focusScope)
@@ -276,7 +276,7 @@ struct LBHero: View {
     }
 
     private var heroMetadata: [String] {
-        [item.year.map(String.init), item.category, item.category].compactMap { $0 }
+        [item.year.map(String.init), item.category].compactMap { $0 }
     }
 
     private var heroDescription: String {
@@ -285,7 +285,7 @@ struct LBHero: View {
 
     private var heroArtwork: some View {
         ZStack {
-            LBStudioArtwork()
+            LBStudioArtwork(item: item)
                 .opacity(previewIsPlaying ? 0 : 1)
 
             if let previewURL {
@@ -306,17 +306,6 @@ struct LBHero: View {
         .accessibilityHidden(true)
     }
 
-    private var heroTitle: Text {
-        Text("LELIBRAMBAS")
-            .foregroundColor(LBColor.text)
-            .font(LBTypography.display(size: 90, weight: .heavy))
-        + Text("+")
-            .foregroundColor(LBColor.cyan)
-            .font(LBTypography.display(size: 90, weight: .black))
-        + Text(" Trailer")
-            .foregroundColor(LBColor.text)
-            .font(LBTypography.display(size: 90, weight: .heavy))
-    }
 }
 
 extension String {
